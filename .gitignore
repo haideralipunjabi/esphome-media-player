@@ -16,3 +16,4 @@ secrets.yaml
 # Docs (VitePress)
 node_modules/
 docs/.vitepress/dist/
+music-controller.yaml

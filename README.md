@@ -1,3 +1,5 @@
+# Fork of original repo. The device waveshare-esp32-s3-touch-lcd-4b works, but all of it was generated using AI (Claude)
+
 # ESPHome Media Player for Home Assistant
 
 Turn an ESP32 touchscreen into a dedicated music controller for your home.
