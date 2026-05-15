@@ -352,11 +352,30 @@ output:
     write_action:
       - lambda: |-
           uint8_t reg_val = id(xca9554_output_state);
-          if (state > 0.0f) reg_val |=  (1 << 5);
-          else              reg_val &= ~(1 << 5);
-          uint8_t buf[2] = {0x01, reg_val};
-          id(touchscreen_bus)->write(0x20, buf, 2, true);
-          id(xca9554_output_state) = reg_val;
+          if (state <= 0.0f) {
+            // Physically cut backlight power via XCA9554 pin 5
+            reg_val &= ~(1 << 5);
+            uint8_t buf[2] = {0x01, reg_val};
+            id(touchscreen_bus)->write(0x20, buf, 2, true);
+            id(xca9554_output_state) = reg_val;
+          } else {
+            // Ensure XCA9554 pin 5 (backlight) is on
+            if (!(reg_val & (1 << 5))) {
+              reg_val |= (1 << 5);
+              uint8_t buf[2] = {0x01, reg_val};
+              id(touchscreen_bus)->write(0x20, buf, 2, true);
+              id(xca9554_output_state) = reg_val;
+            }
+            // Software dimming: black overlay opacity inversely tracks brightness.
+            // state 1.0 → overlay bg_opa 0   (transparent, full brightness)
+            // state 0.5 → overlay bg_opa 127 (half dimmed)
+            // state 0.0 → handled above (backlight off)
+            lv_obj_t *dim = id(dim_overlay);
+            if (dim != nullptr) {
+              lv_opa_t overlay_opa = (lv_opa_t)((1.0f - state) * 255.0f);
+              lv_obj_set_style_bg_opa(dim, overlay_opa, 0);
+            }
+          }
 
 
 # -----------------------------------------------------------------------------

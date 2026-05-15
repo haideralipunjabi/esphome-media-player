@@ -2474,4 +2474,22 @@ lvgl:
                   text_color: 0xFFFFFF
                   text: "00:00"
 
+        # Brightness dim overlay — full-screen black rect, opacity driven by
+        # the backlight output write_action to simulate hardware PWM dimming.
+        # bg_opa 0% = fully transparent (normal brightness).
+        # bg_opa 100% = fully black (screen off / minimum brightness).
+        - obj:
+            id: dim_overlay
+            x: 0
+            y: 0
+            width: 480
+            height: 480
+            bg_color: 0x000000
+            bg_opa: 0%
+            radius: 0
+            border_width: 0
+            pad_all: 0
+            scrollable: false
+            clickable: false
+
         - !include ../setup/web_settings_screen.yaml
