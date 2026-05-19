@@ -939,8 +939,9 @@ script:
 display:
   - platform: rpi_dpi_rgb
     id: my_display
-    color_order: RGB
-    pclk_frequency: 8MHz
+    color_order: BGR
+    pclk_frequency: 16MHz
+    pclk_inverted: false
     update_interval: never
     auto_clear_enabled: false
     dimensions:
@@ -951,10 +952,10 @@ display:
     vsync_pin: GPIO3
     hsync_pin: GPIO46
     pclk_pin: GPIO9
-    # Timing parameters (polarity=1 in demo = active-low / inverted)
+    # Timing parameters matching Waveshare 4B ST7701S panel spec
     hsync_front_porch: 10
     hsync_pulse_width: 8
-    hsync_back_porch: 50
+    hsync_back_porch: 10
     vsync_front_porch: 10
     vsync_pulse_width: 8
     vsync_back_porch: 20
